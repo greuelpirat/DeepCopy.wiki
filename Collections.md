@@ -48,7 +48,7 @@ Properties of `IList<>` and `IDictionary<,>` and there derivations are supported
 
         public ClassWithDictionary() { }
 
-        public ClassWithDictionary(ClassWithDictionaryobj)
+        public ClassWithDictionary(ClassWithDictionary obj)
         { 
           if (obj.Dictionary != null)
           {
