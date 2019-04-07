@@ -1,4 +1,4 @@
-Use `DeepCopyExtension` to create copies within class hierarchy.
+Use `DeepCopyExtension` to create copies of instances within class hierarchy.
 
 ## Example
 
