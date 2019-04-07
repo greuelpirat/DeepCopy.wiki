@@ -21,6 +21,5 @@ DeepCopy.Fody creates copies via generated copy constructors. Even `DeepCopyExte
       this.Enum = obj.Enum;
       this.DateTime = obj.DateTime;
       this.String = obj.String != null ? string.Copy(obj.String) : (string) null;
-      if (obj.Object != null)
-        this.Object = new SomeObject(obj.Object);
+      this.Object = obj.Object != null ? new SomeObject(obj.Object) : (SomeObject) null;
     }
