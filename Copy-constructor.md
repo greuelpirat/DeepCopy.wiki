@@ -5,21 +5,25 @@ DeepCopy.Fody creates copies via generated copy constructors. Even `DeepCopyExte
 * `List<>` and `Dictionary<,>` are supported and described [here](Collections)
 
 ### Your code
-    public class SomeObject
-    {
-        public int Integer { get; set; }
-        public SomeEnum Enum { get; set; }
-        public DateTime DateTime { get; set; }
-        public string String { get; set; }
-        public SomeObject Object { get; set; }
-    }
+```csharp
+public class SomeObject
+{
+    public int Integer { get; set; }
+    public SomeEnum Enum { get; set; }
+    public DateTime DateTime { get; set; }
+    public string String { get; set; }
+    public SomeObject Object { get; set; }
+}
+```
 
 ### What get's compiled
-    public SomeObject(SomeObject obj)
-    {
-      this.Integer = obj.Integer;
-      this.Enum = obj.Enum;
-      this.DateTime = obj.DateTime;
-      this.String = obj.String != null ? string.Copy(obj.String) : (string) null;
-      this.Object = obj.Object != null ? new SomeObject(obj.Object) : (SomeObject) null;
-    }
+```csharp
+public SomeObject(SomeObject obj)
+{
+    this.Integer = obj.Integer;
+    this.Enum = obj.Enum;
+    this.DateTime = obj.DateTime;
+    this.String = obj.String != null ? string.Copy(obj.String) : (string) null;
+    this.Object = obj.Object != null ? new SomeObject(obj.Object) : (SomeObject) null;
+}
+```
