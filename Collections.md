@@ -1,6 +1,7 @@
 Properties of `IList<>` and `IDictionary<,>` and there derivations are supported.
 * Implementations must provide a default constructor
 * `IList<>` will instantiated with `List<>`
+* `ISet<>` will instantiated with `HashSet<>`
 * `IDictionary<,>` will instantiated with `Dictionary<>`
 * Collection must be parameterized with copyable types.
 
@@ -8,7 +9,9 @@ Properties of `IList<>` and `IDictionary<,>` and there derivations are supported
 
 ### Your property
 ```csharp
-public IList<SomeObject> List { get; set; }
+public class SomeClass {
+    public IList<SomeObject> List { get; set; }
+}
 ```
 
 ### What get's compiled
@@ -21,11 +24,32 @@ if (obj.List != null)
 }
 ```
 
+## `ISet<>`
+
+### Your property
+```csharp
+public class SomeClass {
+    public ISet<SomeObject> Set { get; set; }
+}
+```
+
+### What get's compiled
+```csharp
+if (obj.Set != null)
+{
+    this.Set = (ISet<SomeObject>) new System.Collections.Generic.HashSet<SomeObject>();
+    foreach (SomeObject o in (IEnumerable<SomeObject>) obj.Dictionary)
+        this.Set.Add(o != null ? new SomeObject(o) : (SomeObject) null);
+}
+```
+
 ## `IDictionary<,>`
 
 ### Your property
 ```csharp
-public IDictionary<SomeKey, SomeObject> Dictionary { get; set; }
+public class SomeClass {
+    public IDictionary<SomeKey, SomeObject> Dictionary { get; set; }
+}
 ```
 
 ### What get's compiled
