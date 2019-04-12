@@ -16,7 +16,7 @@ public class SomeObject
 }
 ```
 
-### What get's compiled
+### What gets compiled
 ```csharp
 public SomeObject(SomeObject obj)
 {
