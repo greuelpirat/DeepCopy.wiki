@@ -1,4 +1,4 @@
-Properties of `IList<>` and `IDictionary<,>` and there derivations are supported.
+Properties of `IList<>`, `ISet<>` and `IDictionary<,>` and there derivations are supported.
 * Implementations must provide a default constructor
 * `IList<>` will instantiated with `List<>`
 * `ISet<>` will instantiated with `HashSet<>`
