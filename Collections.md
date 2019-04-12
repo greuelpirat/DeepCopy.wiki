@@ -39,7 +39,7 @@ public class SomeClass {
 if (obj.Set != null)
 {
     this.Set = (ISet<SomeObject>) new System.Collections.Generic.HashSet<SomeObject>();
-    foreach (SomeObject o in (IEnumerable<SomeObject>) obj.Dictionary)
+    foreach (SomeObject o in (IEnumerable<SomeObject>) obj.Set)
         this.Set.Add(o != null ? new SomeObject(o) : (SomeObject) null);
 }
 ```
