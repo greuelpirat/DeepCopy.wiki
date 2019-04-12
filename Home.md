@@ -6,6 +6,20 @@
 - Mark a property with `DeepCopyByReference` to copy by reference.
 - `List<>` and `Dictionary<,>` are supported and described [here](Collections)
 
+## Start with `DeepCopyExtension`
+
+To create a compileable method to be used, you can simple return the parameter:
+```csharp
+[DeepCopyExtension]
+public static MyType DeepCopy(this MyType myType) => myType;
+```
+or throw an exception
+```csharp
+[DeepCopyExtension]
+public static MyType DeepCopy(this MyType myType) => throw new NotImplementedException();
+```
+
+
 ## Not supported
 * Fields
 * References without copy constructor
