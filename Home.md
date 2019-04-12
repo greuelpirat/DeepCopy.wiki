@@ -18,9 +18,15 @@ or throw an exception
 [DeepCopyExtension]
 public static MyType DeepCopy(this MyType myType) => throw new NotImplementedException();
 ```
-
+### What gets compiled
+```csharp
+[DeepCopyExtension]
+public static MyType DeepCopy(this MyType myType) => myType != null ? new MyType(myType) : null;
+```
+and `MyType` will automatically receive a [deep copy constructor](Constructors).
 
 ## Not supported
 * Fields
 * References without copy constructor
 * Properties of type `System.Object`
+* Collection parameterized with `System.Object` like `IList<object>`
