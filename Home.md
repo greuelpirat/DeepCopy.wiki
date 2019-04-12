@@ -4,7 +4,7 @@
 - Mark an existing copy constructor with `InjectDeepCopy` to insert deep copy instructions before your code. [Details](Constructors)
 - Mark a property with `IgnoreDuringDeepCopy` to skip this property.
 - Mark a property with `DeepCopyByReference` to copy by reference.
-- `List<>` and `Dictionary<,>` are supported and described [here](Collections)
+- Collections of types `IList<>`, `ISet<>` and `IDictionary<,>` are supported and described [here](Collections)
 
 ## Start with `DeepCopyExtension`
 
