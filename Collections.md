@@ -58,7 +58,7 @@ public class SomeClass {
 if (obj.Dictionary != null)
 {
     this.Dictionary = (IDictionary<SomeKey, SomeObject>) new System.Collections.Generic.Dictionary<SomeKey, SomeObject>();
-    foreach (KeyValuePair<SomeKey, SomeObject> keyValuePair in (IEnumerable<KeyValuePair<SomeKey, SomeObject>>) obj.Dictionary)
-        this.Dictionary[new SomeKey(keyValuePair.Key] = keyValuePair.Value != null ? new SomeObject(keyValuePair.Value) : (SomeObject) null;
+    foreach (KeyValuePair<SomeKey, SomeObject> pair in (IEnumerable<KeyValuePair<SomeKey, SomeObject>>) obj.Dictionary)
+        this.Dictionary[new SomeKey(pair.Key)] = pair.Value != null ? new SomeObject(pair.Value) : (SomeObject) null;
 }
 ```
