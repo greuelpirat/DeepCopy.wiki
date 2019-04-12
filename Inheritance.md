@@ -12,7 +12,7 @@ public class DerivedClass : BaseClass { ... }
 public class OtherDerivedClass : BaseClass { ... }
 ```
 
-### What get's compiled:
+### What gets compiled:
 ```csharp
 public static BaseClass DeepCopy(this BaseClass baseClass) {
     if (baseClass == null)
@@ -37,7 +37,7 @@ public class DerivedClass : AbstractBaseClass { ... }
 public class OtherDerivedClass : AbstractBaseClass { ... }
 ```
 
-### What get's compiled:
+### What gets compiled:
 ```csharp
 public static AbstractBaseClass DeepCopy(this AbstractBaseClass baseClass) {
     if (baseClass == null)
