@@ -15,7 +15,7 @@ public class SomeClass {
 }
 ```
 
-### What get's compiled
+### What gets compiled
 ```csharp
 if (obj.List != null)
 {
@@ -34,7 +34,7 @@ public class SomeClass {
 }
 ```
 
-### What get's compiled
+### What gets compiled
 ```csharp
 if (obj.Set != null)
 {
@@ -53,7 +53,7 @@ public class SomeClass {
 }
 ```
 
-### What get's compiled
+### What gets compiled
 ```csharp
 if (obj.Dictionary != null)
 {
