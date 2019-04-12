@@ -4,6 +4,7 @@ Properties of `IList<>` and `IDictionary<,>` and there derivations are supported
 * `ISet<>` will instantiated with `HashSet<>`
 * `IDictionary<,>` will instantiated with `Dictionary<>`
 * Collection must be parameterized with copyable types.
+* Collection must provide a default constructor.
 
 ## `IList<>`
 
