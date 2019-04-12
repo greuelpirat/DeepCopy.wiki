@@ -46,6 +46,6 @@ public static AbstractBaseClass DeepCopy(this AbstractBaseClass baseClass) {
         return (AbstractBaseClass) new DerivedClass(derivedClass);
     if (baseClass is OtherDerivedClass otherDerivedClass)
         return (AbstractBaseClass) new OtherDerivedClass(otherDerivedClass);
-    return new InvalidOperationException();
+    throw new InvalidOperationException();
 }
 ```
