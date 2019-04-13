@@ -20,6 +20,7 @@ or throw an exception
 public static MyType DeepCopy(this MyType myType) => throw new NotImplementedException();
 ```
 ### What gets compiled
+The method body will be fully replaced.
 ```csharp
 public static MyType DeepCopy(this MyType myType) {
     return myType != null ? new MyType(myType) : null;
