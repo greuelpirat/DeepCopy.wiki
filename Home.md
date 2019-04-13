@@ -20,7 +20,9 @@ public static MyType DeepCopy(this MyType myType) => throw new NotImplementedExc
 ```
 ### What gets compiled
 ```csharp
-public static MyType DeepCopy(this MyType myType) => myType != null ? new MyType(myType) : null;
+public static MyType DeepCopy(this MyType myType) {
+    return myType != null ? new MyType(myType) : null;
+}
 ```
 and `MyType` will automatically receive a [deep copy constructor](Constructors).
 
