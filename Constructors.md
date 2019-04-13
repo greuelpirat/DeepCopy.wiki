@@ -16,7 +16,7 @@ public class SomeObject
 
 `SomeObject` requires 
 * existing copy constructor
-* copy constructor generated with `[AddDeepCopyConstructor]`
+* copy constructor generated with `[AddDeepCopyConstructor]` or
 * deep copy extension method generated with `[DeepCopyExtension]`
 
 ### What gets compiled
