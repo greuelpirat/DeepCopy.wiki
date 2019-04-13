@@ -14,6 +14,11 @@ public class SomeObject
 }
 ```
 
+`SomeObject` requires 
+* existing copy constructor
+* copy constructor generated with `[AddDeepCopyConstructor]`
+* deep copy extension method generated with `[DeepCopyExtension]`
+
 ### What gets compiled
 ```csharp
 public SomeObject(SomeObject obj)
