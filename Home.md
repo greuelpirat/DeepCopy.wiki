@@ -30,6 +30,7 @@ and `MyType` will automatically receive a [deep copy constructor](Constructors).
 ## Not supported
 * Fields
 * Properties without backing field
-* Properties of types without copy constructor
+* Properties of types missing copy constructor
 * Properties of type `System.Object`
+* Collection parameterized with types missing copy constructors
 * Collection parameterized with `System.Object` like `IList<object>`
