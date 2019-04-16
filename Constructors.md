@@ -14,11 +14,6 @@ public class SomeObject
 }
 ```
 
-`SomeObject` requires 
-* existing copy constructor
-* copy constructor generated with `[AddDeepCopyConstructor]` or
-* deep copy extension method generated with `[DeepCopyExtension]`
-
 ### What gets compiled
 ```csharp
 public SomeObject(SomeObject obj)
@@ -30,3 +25,8 @@ public SomeObject(SomeObject obj)
     this.Object = obj.Object != null ? new SomeObject(obj.Object) : (SomeObject) null;
 }
 ```
+
+`SomeObject` requires 
+* existing copy constructor
+* copy constructor generated with `[AddDeepCopyConstructor]` or
+* deep copy extension method generated with `[DeepCopyExtension]`
