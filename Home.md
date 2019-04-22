@@ -9,7 +9,7 @@
 
 ## Start with `DeepCopyExtension`
 
-To create a compileable method you can call simply return the parameter:
+To create a compileable method, just return the parameter:
 ```csharp
 [DeepCopyExtension]
 public static MyType DeepCopy(this MyType myType) => myType;
