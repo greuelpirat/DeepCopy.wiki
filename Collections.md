@@ -1,6 +1,7 @@
 Properties of `IList<>`, `ISet<>` and `IDictionary<,>` and their derivations are supported.
-* Implementations must provide a default constructor
 * If implementation provides a copy constructor it will be used.
+  Copy constructor must be same type. For example the constructor `List<T>(IEnumerable<T>)` is **not** accepted as copy constructor.
+* Otherwise implementations must provide a default constructor
 * New instance for `IList<>` will be `List<>`
 * New instance for `ISet<>` will be `HashSet<>`
 * New instance for `IDictionary<,>` will be `Dictionary<,>`
