@@ -10,10 +10,14 @@ public class ClassWithCopyConstructor
 {
     public int Integer { get; set; }
     public IList<int> Integers { get; set; }
-    [IgnoreDuringDeepCopy] public SpecialClass SpecialObject { get; set; }
+
+    [IgnoreDuringDeepCopy]
+    public SpecialClass SpecialObject { get; set; }
 
     public ClassWithCopyConstructor() { }
-    [InjectDeepCopy] public ClassWithCopyConstructor(ClassWithCopyConstructor source)
+    
+    [InjectDeepCopy]
+    public ClassWithCopyConstructor(ClassWithCopyConstructor source)
     {
         SpecialObject = SpecialLogic.SpecialCopy(source.SpecialObject);
     }
