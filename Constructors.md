@@ -26,7 +26,7 @@ public class SomeObject {
     this.String = obj.String != null ? new string(obj.String.ToCharArray()) : (string) null;
     this.Object = obj.Object != null ? new OtherObject(obj.Object) : (SomeObject) null;
   }
-  ... // properties
+  // properties
 }
 ```
 
