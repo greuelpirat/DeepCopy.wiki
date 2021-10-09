@@ -26,7 +26,9 @@ public SomeObject(SomeObject obj)
 }
 ```
 
-`OtherObject` requires 
+`OtherObject` requires
 * existing copy constructor
+** implemented manually
+** implemented by DeepCopy using `[InjectDeepCopyConstructor]
 * copy constructor generated with `[AddDeepCopyConstructor]` or
 * deep copy extension method generated with `[DeepCopyExtension]`
