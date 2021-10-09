@@ -10,7 +10,7 @@ public class SomeObject
     public SomeEnum Enum { get; set; }
     public DateTime DateTime { get; set; }
     public string String { get; set; }
-    public SomeObject Object { get; set; }
+    public OtherObject Object { get; set; }
 }
 ```
 
@@ -21,12 +21,12 @@ public SomeObject(SomeObject obj)
     this.Integer = obj.Integer;
     this.Enum = obj.Enum;
     this.DateTime = obj.DateTime;
-    this.String = obj.String != null ? string.Copy(obj.String) : (string) null;
-    this.Object = obj.Object != null ? new SomeObject(obj.Object) : (SomeObject) null;
+    this.String = obj.String != null ? new string(obj.String.ToCharArray()) : (string) null;
+    this.Object = obj.Object != null ? new OtherObject(obj.Object) : (SomeObject) null;
 }
 ```
 
-`SomeObject` requires 
+`OtherObject` requires 
 * existing copy constructor
 * copy constructor generated with `[AddDeepCopyConstructor]` or
 * deep copy extension method generated with `[DeepCopyExtension]`
