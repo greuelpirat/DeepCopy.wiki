@@ -7,19 +7,35 @@
 - Mark a property with `DeepCopyByReference` to copy by reference.
 - Collections of types `IList<>`, `ISet<>` and `IDictionary<,>` are supported and described [here](Collections)
 
-## Start with `DeepCopyExtension`
+## Start with `InjectDeepCopy` or `DeepCopyExtension`
+### InjectDeepCopy
+Add an empty constructor with single parameter of the same class type:
+```csharp
+class MyClass {
+  public MyClass() {} // default constructor might be necessary
+  [InjectDeepCopy] public MyClass(MyClass source) {} // body will be generated
+}
+```
+Then you can use the copy constructor as usually:
+```csharp
+var copy = new MyClass(sourceObject);
+```
+
+### DeepCopyExtension
 
 To create a compileable method just return the parameter:
 ```csharp
-[DeepCopyExtension]
-public static MyType DeepCopy(this MyType myType) => myType;
+static class MyTypeUtils {
+  [DeepCopyExtension] public static MyType DeepCopy(this MyType myType) => myType;
+}
 ```
 or throw an exception
 ```csharp
-[DeepCopyExtension]
-public static MyType DeepCopy(this MyType myType) => throw new NotImplementedException();
+static class MyTypeUtils {
+  [DeepCopyExtension] public static MyType DeepCopy(this MyType myType) => throw new NotImplementedException();
+}
 ```
-### What gets compiled
+#### What gets compiled
 The method body will be fully replaced.
 ```csharp
 public static MyType DeepCopy(this MyType myType) {
